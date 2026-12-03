@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <div class="container result-card">
+    <h1>占い結果</h1>
+    {% if is_error %}
+      <div class="rank-badge error">判定不能 ({{ rank }})</div>
+      <p class="message error-msg">{{ message }}</p>
+    {% else %}
+      <p class="user-info">{{ name }} さん（{{ birthday }} 生まれ）の運勢</p>
+      <div class="rank-badge">運勢ランク：{{ rank }} / 5</div>
+      <div class="stars">
+        {% for i in range(rank) %}★{% endfor %}{% for i in range(5 - rank) %}☆{% endfor %}
+      </div>
+      <p class="message">{{ message }}</p>
+    {% endif %}
+    <div class="actions">
+      <a href="/uranai" class="btn-retry">もう一度占う</a>
+      <a href="/" class="btn-home">トップへ戻る</a>
+    </div>
+  </div>
+</body>
+</html>
